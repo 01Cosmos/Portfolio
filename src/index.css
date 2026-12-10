@@ -1,0 +1,131 @@
+/*
+  VOICE   confident, precise, a little playful — an engineer who designs
+  IDEA    the portfolio behaves like a running system: a shell you can type in,
+          processes, packets and threads drawn live
+  PICTURE an interactive terminal over a constellation of nodes ("01Cosmos")
+  COLOUR  near-black graphite, bone-white ink, one electric lime accent
+  TYPE    Space Grotesk display · Inter text · JetBrains Mono for code only
+*/
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #09090b;
+  --color-surface: #111114;
+  --color-raised: #17171b;
+  --color-line: rgb(255 255 255 / 0.08);
+  --color-line-strong: rgb(255 255 255 / 0.16);
+  --color-ink: #ededf0;
+  --color-muted: #9a9aa3;
+  --color-faint: #6b6b74;
+  --color-lime: #c6ff3d;
+  --color-lime-dim: #9bcc2a;
+  --font-display: "Space Grotesk Variable", "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+  background: var(--color-bg);
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  min-width: 0;
+}
+
+::selection {
+  background: var(--color-lime);
+  color: #09090b;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-lime);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+  letter-spacing: -0.02em;
+}
+
+/* faint engineering grid behind sections */
+.grid-bg {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 100%);
+}
+
+.glass {
+  background: rgb(20 20 24 / 0.6);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid var(--color-line);
+}
+
+.glow {
+  box-shadow: 0 0 0 1px rgb(198 255 61 / 0.25), 0 10px 40px -10px rgb(198 255 61 / 0.35);
+}
+
+.placeholder-card {
+  border: 1px dashed rgb(198 255 61 / 0.35) !important;
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent 0 10px,
+    rgb(198 255 61 / 0.025) 10px 20px
+  ) !important;
+}
+
+.caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.1em;
+  translate: 0 0.18em;
+  background: var(--color-lime);
+  animation: blink 1.05s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+@keyframes dash {
+  to { stroke-dashoffset: -24; }
+}
+
+.flow { stroke-dasharray: 4 8; animation: dash 1.2s linear infinite; }
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@media (pointer: fine) {
+  .has-cursor, .has-cursor * { cursor: none; }
+  .has-cursor input, .has-cursor textarea { cursor: text; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
