@@ -1,6 +1,8 @@
 # Asmae Alaoui — Portfolio
 
-A dark, interactive portfolio for a C/C++ software engineer, built with **React 19, TypeScript, Tailwind CSS v4, Motion and Lucide**, bundled with Vite.
+**Live site: [portfolio-asmae-alaoui-dev.vercel.app](https://portfolio-asmae-alaoui-dev.vercel.app/)**
+
+A dark, interactive portfolio for a software engineer working in C/C++ systems and full-stack web, built with **React 19, TypeScript, Tailwind CSS v4, Motion and Lucide**, bundled with Vite.
 
 ## Concept
 
@@ -24,7 +26,9 @@ npm run build     # outputs static files to dist/
 npm run preview
 ```
 
-Deploy `dist/` to any static host: Vercel, Netlify, GitHub Pages or Cloudflare Pages. `base: "./"` in `vite.config.ts` makes it work from a sub-path, such as GitHub Pages at `01cosmos.github.io/portfolio`.
+The live version is deployed on Vercel at https://portfolio-asmae-alaoui-dev.vercel.app/.
+
+You can also deploy `dist/` to any static host: Vercel, Netlify, GitHub Pages or Cloudflare Pages. `base: "./"` in `vite.config.ts` makes it work from a sub-path, such as GitHub Pages at `01cosmos.github.io/portfolio`.
 
 ## Editing content
 
